@@ -83,7 +83,7 @@ export default defineConfig({
 				{
 					label: 'Developers',
 					items: [
-						{ slug: 'wiki/developers/bloxstraprpc' },
+						{ slug: 'wiki/developers/bxrpc' },
 						{ slug: 'wiki/developers/building-from-source' },
 					]
 				},

@@ -1,19 +1,21 @@
 ---
-title: BloxstrapRPC
+title: BXRPC
 description: Learn how you can integrate Corestrap's functions into your game as a developer
 ---
 
 :::note
+BXRPC is formerly known as BloxstrapRPC.
+
 This feature requires [activity tracking](/wiki/features/activity-tracking/) to be enabled.
 
 This topic is open for discussion and feedback on [this DevForum article](https://devforum.roblox.com/t/add-custom-discord-rich-presence-to-your-game-with-bloxstraprpc/2565551).
 :::
 
-BloxstrapRPC is a one-way messaging system that allows for a Roblox LocalScript to send data to the Corestrap application running on the player's computer.
+BXRPC is a one-way messaging system that allows for a Roblox LocalScript to send data to the Corestrap application running on the player's computer.
 
-See this [video](https://www.youtube.com/watch?v=8yGinJMO1Ms) for a demo, showing how it can control the user's Discord Rich Presence. To try it out for yourself, see the [Bloxstrap Test Place](https://www.roblox.com/games/13307536247/Bloxstrap-Test-Place) or [BloxstrapRPC Showcase, by 1011025m](https://www.roblox.com/games/476005980/BloxstrapRPC-Showcase).
+See this [video](https://www.youtube.com/watch?v=8yGinJMO1Ms) for a demo, showing how it can control the user's Discord Rich Presence. To try it out for yourself, see the [Bloxstrap Test Place](https://www.roblox.com/games/13307536247/Bloxstrap-Test-Place) or [BXRPC Showcase, by 1011025m](https://www.roblox.com/games/476005980/BXRPC-Showcase).
 
-The **BloxstrapRPC SDK** is a script module that will provide you with everything you need. Get it from the [Roblox marketplace](https://www.roblox.com/library/14278970228/BloxstrapRPC-SDK), [roblox-ts](https://www.npmjs.com/package/@rbxts/bloxstrap-rpc-sdk), or [GitHub](https://github.com/bloxstraplabs/bloxstrap-rpc-sdk/releases/latest).
+The **BXRPC SDK** is a script module that will provide you with everything you need. Get it from the [Roblox marketplace](https://www.roblox.com/library/14278970228/BXRPC-SDK), [roblox-ts](https://www.npmjs.com/package/@rbxts/bloxstrap-rpc-sdk), or [GitHub](https://github.com/selvoxel/bxrpc-sdk/releases/latest).
 
 ## Methods
 
@@ -40,9 +42,9 @@ When structuring a RichPresence type, here's what to keep in mind:
 Example usage:
 
 ```luau
-local BloxstrapRPC = require(game.ReplicatedStorage.BloxstrapRPC)
+local BXRPC = require(game.ReplicatedStorage.BXRPC)
 
-BloxstrapRPC.SetRichPresence({
+BXRPC.SetRichPresence({
     details = "Example details value",
     state = "Example state value",
     largeImage = {
@@ -95,16 +97,16 @@ type RichPresenceImage = {
 
 ## Implementation
 
-This section details how BloxstrapRPC is implemented on the application side, for people looking to implement BloxstrapRPC (with their own custom launcher, for example).
+This section details how BXRPC is implemented on the application side, for people looking to implement BXRPC (with their own custom launcher, for example).
 
-BloxstrapRPC works by tracing Roblox's log file as it's running, looking for any output entries that are prefixed with `[BloxstrapRPC]`. After this identifier comes the actual message itself (in JSON) with properties for `command` and `data`. `command` is the name of the function to execute, and `data` is the data it should use. Fairly straightforward.
+BXRPC works by tracing Roblox's log file as it's running, looking for any output entries that are prefixed with `[BloxstrapRPC]`. After this identifier comes the actual message itself (in JSON) with properties for `command` and `data`. `command` is the name of the function to execute, and `data` is the data it should use. Fairly straightforward.
 
 This way, scripts are able to send data to Corestrap simply by just printing a string to the output. To better demonstrate, here's what the SDK is essentially doing whenever you send a message:
 
 ```lua
 print('[BloxstrapRPC] {"command": "SetRichPresence", "data": {"details": "hi"}}')
 ```
-All BloxstrapRPC features heavily rely on knowing the player's current playing status (what game they're in, etc). Corestrap handles this through its [activity tracker](/wiki/features/activity-tracking/) system. 
+All BXRPC features heavily rely on knowing the player's current playing status (what game they're in, etc). Corestrap handles this through its [activity tracker](/wiki/features/activity-tracking/) system. 
 
 There aren't any libraries to handle this stuff, but you're free to [implement it yourself](https://github.com/pizzaboxer/bloxstrap/blob/main/Bloxstrap/Integrations/ActivityWatcher.cs) in your programming language of choice. Shouldn't be too difficult.
 
@@ -113,6 +115,6 @@ Areas of interest:
 - [Bloxstrap/Integrations/](https://github.com/pizzaboxer/bloxstrap/blob/main/Bloxstrap/Integrations)
 - [Bloxstrap/Models/BloxstrapRPC/](https://github.com/pizzaboxer/bloxstrap/tree/main/Bloxstrap/Models/BloxstrapRPC)
 
-Something to note is that BloxstrapRPC relies on the existence of nullable types, so that attributes can remain undefined when not set. This is how fields can persist their previous values with SetRichPresence. This may be problematic if your language doesn't support nullable types (like Go, which will assume type defaults).
+Something to note is that BXRPC relies on the existence of nullable types, so that attributes can remain undefined when not set. This is how fields can persist their previous values with SetRichPresence. This may be problematic if your language doesn't support nullable types (like Go, which will assume type defaults).
 
-We hope for BloxstrapRPC to be more than just a Corestrap thing, but for it to be an open standard for stuff like this. The [Sober](https://sober.vinegarhq.org) project has BloxstrapRPC support, so their users get game-specific rich presence too by default. People have made Corestrap forks that extend the command set, allowing for some really cool effects like the developers of Project: Afternight have done ([link](https://x.com/Fireable__/status/1723157635912901109)). 
+We hope for BXRPC to be more than just a Corestrap thing, but for it to be an open standard for stuff like this. The [Sober](https://sober.vinegarhq.org) project has BXRPC support, so their users get game-specific rich presence too by default. People have made Corestrap forks that extend the command set, allowing for some really cool effects like the developers of Project: Afternight have done ([link](https://x.com/Fireable__/status/1723157635912901109)). 

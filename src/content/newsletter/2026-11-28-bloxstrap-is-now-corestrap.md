@@ -30,7 +30,7 @@ Generally, this switchover will be fully completed on December 22nd 2026.
 
 By the switchover date, old versions of Bloxstrap will no longer be available for download, where the oldest version available for download will be Corestrap v2.12.0.
 
-BloxstrapRPC is currently staying the same as it is and shouldn't need updating.
+BloxstrapRPC is currently staying the same as it is and shouldn't need updating, but it will be known as BXRPC from hereon too.
 
 Roblox Corporation will assume ownership of the bloxstraplabs.com domain by the switchover date. So if you're using the bloxstraplabs.com domain in anywhere important, please update it! Right now it redirects here to corestrap.app, but it likely won't continue to soon.
 
